@@ -1,0 +1,17 @@
+{
+  "name": "gwanghui97-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "generate": "node src/main.ts --out dist",
+    "readme": "node scripts/build-readme.ts",
+    "preview": "node scripts/preview.ts",
+    "check:links": "node scripts/check-links.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}
