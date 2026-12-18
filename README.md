@@ -1,62 +1,47 @@
-## 🔨 Tech Stack 🔨
-<div style="display:flex; flex-direction:column; align-items:flex-start;">
-    <!-- Backend -->
-    <p><strong>Backend</strong></p>
-    <div>
-        <img src="https://img.shields.io/badge/Java-007396?style=for-the-badge&logo=Java&logoColor=white"> 
-        <img src="https://img.shields.io/badge/Spring Boot-6DB33F?style=for-the-badge&logo=spring boot&logoColor=white">
-        <img src="https://img.shields.io/badge/Spring%20Data%20JPA-6DB33F?style=for-the-badge&logo=spring%20boot&logoColor=white">
-        <img src="https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=Spring-Security&logoColor=white">
-        <img src="https://img.shields.io/badge/Querydsl-2C8AB2?style=for-the-badge&logo=Querydsl&logoColor=white">
-    </div>
-    <!-- Database -->
-    <p><strong>Database</strong></p>
-    <div>
-        <img src="https://img.shields.io/badge/oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white"> 
-        <img src="https://img.shields.io/badge/mysql-4479A1?style=for-the-badge&logo=mysql&logoColor=white">
-        <img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=Redis&logoColor=white">
-        <img src="https://img.shields.io/badge/mongodb-47A248?style=for-the-badge&logo=mongodb&logoColor=white">
-        <img src="https://img.shields.io/badge/postgresql-336791?style=for-the-badge&logo=postgresql&logoColor=white">
-    </div>
-    <!-- Server -->
-    <p><strong>Server</strong></p>
-    <div>
-        <img src="https://img.shields.io/badge/amazonaws-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white">
-        <img src="https://img.shields.io/badge/nginx-009639?style=for-the-badge&logo=nginx&logoColor=white">
-        <img src="https://img.shields.io/badge/linux-FCC624?style=for-the-badge&logo=linux&logoColor=black"> 
-        <img src="https://img.shields.io/badge/apache tomcat-F8DC75?style=for-the-badge&logo=apachetomcat&logoColor=black">
-    </div>
-    <!-- Frontend -->
-    <p><strong>Frontend</strong></p>
-    <div>
-        <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
-        <img src="https://img.shields.io/badge/Redux-764ABC?style=for-the-badge&logo=redux&logoColor=white">
-        <img src="https://img.shields.io/badge/React%20Query-FF4154?style=for-the-badge&logo=reactquery&logoColor=white"><br>
-        <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white"> 
-        <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white"> 
-        <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=JavaScript&logoColor=white"> 
-    </div>
-    <!-- DevOps -->
-    <p><strong>DevOps</strong></p>
-    <div>
-        <img src="https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white">
-        <img src="https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white">
-        <img src="https://img.shields.io/badge/GitHub Actions-2088FF?style=for-the-badge&logo=GitHub Actions&logoColor=white"><br>
-        <img src="https://img.shields.io/badge/Elasticsearch-005571?style=for-the-badge&logo=Elasticsearch&logoColor=white">
-        <img src="https://img.shields.io/badge/Logstash-F6C23F?style=for-the-badge&logo=logstash&logoColor=white">
-        <img src="https://img.shields.io/badge/Kibana-005571?style=for-the-badge&logo=kibana&logoColor=white">
-    </div>
-    <!-- AI -->
-    <p><strong>AI</strong></p>
-    <div>
-        <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white">
-        <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white">
-        <img src="https://img.shields.io/badge/CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white">
-</div><br>
+<!-- Generated from profile.config.ts by `npm run readme`. Edit the config, not this file. -->
 
-<div>
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=gwanghui97&theme=dark&layout=compact">
-    &nbsp;&nbsp;
-    <img src="https://github-readme-stats.vercel.app/api?username=gwanghui97&theme=dark&show_icons=true">
-</div>
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/banner-light.svg">
+  <img src="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/banner-dark.svg" width="100%" alt="gwanghuiLee">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/typing-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/typing-light.svg">
+  <img src="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/typing-dark.svg" height="30" alt="Full-stack Developer">
+</picture>
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/hero-dark-narrow.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/hero-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/hero-dark-wide.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/hero-light-wide.svg">
+  <img src="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/hero-dark-wide.svg" width="100%" alt="최근 1년 기여 그래프와 연속 기여 기록">
+</picture>
+
+### Tech Stack
+
+<p><b>AI · Agents</b><br>
+<img src="https://img.shields.io/badge/Claude_Code-161b22?style=for-the-badge&logo=claude&logoColor=D97757" alt="Claude Code"> <img src="https://img.shields.io/badge/MCP-161b22?style=for-the-badge&logo=modelcontextprotocol&logoColor=ffffff" alt="MCP"> <img src="https://img.shields.io/badge/OpenAI_API-161b22?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSIjZmZmZmZmIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU%2BT3BlbkFJPC90aXRsZT48cGF0aCBkPSJNMjIuMjgxOSA5LjgyMTFhNS45ODQ3IDUuOTg0NyAwIDAgMC0uNTE1Ny00LjkxMDggNi4wNDYyIDYuMDQ2MiAwIDAgMC02LjUwOTgtMi45QTYuMDY1MSA2LjA2NTEgMCAwIDAgNC45ODA3IDQuMTgxOGE1Ljk4NDcgNS45ODQ3IDAgMCAwLTMuOTk3NyAyLjkgNi4wNDYyIDYuMDQ2MiAwIDAgMCAuNzQyNyA3LjA5NjYgNS45OCA1Ljk4IDAgMCAwIC41MTEgNC45MTA3IDYuMDUxIDYuMDUxIDAgMCAwIDYuNTE0NiAyLjkwMDFBNS45ODQ3IDUuOTg0NyAwIDAgMCAxMy4yNTk5IDI0YTYuMDU1NyA2LjA1NTcgMCAwIDAgNS43NzE4LTQuMjA1OCA1Ljk4OTQgNS45ODk0IDAgMCAwIDMuOTk3Ny0yLjkwMDEgNi4wNTU3IDYuMDU1NyAwIDAgMC0uNzQ3NS03LjA3Mjl6bS05LjAyMiAxMi42MDgxYTQuNDc1NSA0LjQ3NTUgMCAwIDEtMi44NzY0LTEuMDQwOGwuMTQxOS0uMDgwNCA0Ljc3ODMtMi43NTgyYS43OTQ4Ljc5NDggMCAwIDAgLjM5MjctLjY4MTN2LTYuNzM2OWwyLjAyIDEuMTY4NmEuMDcxLjA3MSAwIDAgMSAuMDM4LjA1MnY1LjU4MjZhNC41MDQgNC41MDQgMCAwIDEtNC40OTQ1IDQuNDk0NHptLTkuNjYwNy00LjEyNTRhNC40NzA4IDQuNDcwOCAwIDAgMS0uNTM0Ni0zLjAxMzdsLjE0Mi4wODUyIDQuNzgzIDIuNzU4MmEuNzcxMi43NzEyIDAgMCAwIC43ODA2IDBsNS44NDI4LTMuMzY4NXYyLjMzMjRhLjA4MDQuMDgwNCAwIDAgMS0uMDMzMi4wNjE1TDkuNzQgMTkuOTUwMmE0LjQ5OTIgNC40OTkyIDAgMCAxLTYuMTQwOC0xLjY0NjR6TTIuMzQwOCA3Ljg5NTZhNC40ODUgNC40ODUgMCAwIDEgMi4zNjU1LTEuOTcyOFYxMS42YS43NjY0Ljc2NjQgMCAwIDAgLjM4NzkuNjc2NWw1LjgxNDQgMy4zNTQzLTIuMDIwMSAxLjE2ODVhLjA3NTcuMDc1NyAwIDAgMS0uMDcxIDBsLTQuODMwMy0yLjc4NjVBNC41MDQgNC41MDQgMCAwIDEgMi4zNDA4IDcuODcyem0xNi41OTYzIDMuODU1OEwxMy4xMDM4IDguMzY0IDE1LjExOTIgNy4yYS4wNzU3LjA3NTcgMCAwIDEgLjA3MSAwbDQuODMwMyAyLjc5MTNhNC40OTQ0IDQuNDk0NCAwIDAgMS0uNjc2NSA4LjEwNDJ2LTUuNjc3MmEuNzkuNzkgMCAwIDAtLjQwNy0uNjY3em0yLjAxMDctMy4wMjMxbC0uMTQyLS4wODUyLTQuNzczNS0yLjc4MThhLjc3NTkuNzc1OSAwIDAgMC0uNzg1NCAwTDkuNDA5IDkuMjI5N1Y2Ljg5NzRhLjA2NjIuMDY2MiAwIDAgMSAuMDI4NC0uMDYxNWw0LjgzMDMtMi43ODY2YTQuNDk5MiA0LjQ5OTIgMCAwIDEgNi42ODAyIDQuNjZ6TTguMzA2NSAxMi44NjNsLTIuMDItMS4xNjM4YS4wODA0LjA4MDQgMCAwIDEtLjAzOC0uMDU2N1Y2LjA3NDJhNC40OTkyIDQuNDk5MiAwIDAgMSA3LjM3NTctMy40NTM3bC0uMTQyLjA4MDVMOC43MDQgNS40NTlhLjc5NDguNzk0OCAwIDAgMC0uMzkyNy42ODEzem0xLjA5NzYtMi4zNjU0bDIuNjAyLTEuNDk5OCAyLjYwNjkgMS40OTk4djIuOTk5NGwtMi41OTc0IDEuNDk5Ny0yLjYwNjctMS40OTk3WiIvPjwvc3ZnPg%3D%3D" alt="OpenAI API"> <img src="https://img.shields.io/badge/Hugging_Face-161b22?style=for-the-badge&logo=huggingface&logoColor=FFD21E" alt="Hugging Face"> <img src="https://img.shields.io/badge/PyTorch-161b22?style=for-the-badge&logo=pytorch&logoColor=EE4C2C" alt="PyTorch"> <img src="https://img.shields.io/badge/Qdrant-161b22?style=for-the-badge&logo=qdrant&logoColor=DC244C" alt="Qdrant"> <img src="https://img.shields.io/badge/vLLM-161b22?style=for-the-badge&logo=vllm&logoColor=FDB515" alt="vLLM"> <img src="https://img.shields.io/badge/LangChain-161b22?style=for-the-badge&logo=langchain&logoColor=ffffff" alt="LangChain"></p>
+
+<p><b>Backend</b><br>
+<img src="https://img.shields.io/badge/Java-161b22?style=for-the-badge&logo=openjdk&logoColor=ED8B00" alt="Java"> <img src="https://img.shields.io/badge/Spring_Boot-161b22?style=for-the-badge&logo=springboot&logoColor=6DB33F" alt="Spring Boot"> <img src="https://img.shields.io/badge/Spring_Data_JPA-161b22?style=for-the-badge&logo=spring&logoColor=6DB33F" alt="Spring Data JPA"> <img src="https://img.shields.io/badge/Querydsl-161b22?style=for-the-badge&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAIAAAADnC86AAAF%2F0lEQVR4nORXaWxT2RU%2Bfn7P%2BxY7iV1sJ8GEhC0JAUrCUmhJaWigCovaqki0VAipCFraIlTUHy0VEqVSVVSibvADlYLKsIgZJiCWMEqkQSKEYcgEGJYs4xAviWPHS7y85%2Bf3Rl6uH3a8ZZLR%2FJjv%2FLnn3Hv9%2BZ5z7rnn4SzLwlcBDA2%2BNsQ4GuQCRTPtva5BR1CvErbUqpUSblffyGTXC4%2BAwLbWa0oVAmTOD17eGL%2B0B%2F54zWzzUDENimX4iR%2Ba5mvFANDWYbnyaDxqBRAT2NGt5Y3zFGjfjF39p%2Fc4VgAYn6SPXTcDgNVNJlkBIBhm2josSJsx8ZiXskxwrHExO0m7h3IHaGRIwOELo%2BGMY8zHeGiYAowH5RqRQsz3BiPIBitNcgC4%2Bshx5dE4y8LP12qba9RoMt%2BJQ2HmpT0w6k2cUiMjFs%2BRoMkE6ozSUoVAKuQf31FRhBKtzig90lJmd1OnOqxWN2XzUCduvnH5wwWd%2BP0nzrYOC0mzPIBVlYrDmwxqGfG7zcaDFwYmkGOVYv7h7xujI4Aag%2BzivoW9w5NiAVZrlMW8zcWFYSFIMSBFerasvtXnOnHzzds5rlUQp3dXqSS4L0Tfeea2TZBqGdG0UKVVZr02DAvH2813n7l5ANuWaQ5%2Bz4BmshAzLLSeevp2wOLy6436bcuLkVYoxn1hmmF1sf93o9cpJLCmRUW8jK52TYansgLA2xepcBTLCYjh3cfjJ%2B9E75gnQO9YUZIhueRivohITzQAUEnwdNN0YHGTEIPVTUHGEwtxbOsyzcVuR9qdWV%2BtRNoXwc%2FW6FyTNMHn7V6rQ7bUGMcL8m%2F%2BP%2FDUEkj8I4x3aJO%2BpVaDVs4yOGIAIGnmwYB3xEXKRXjjPPm0in4OoWjmTJc9wrL7N%2Bj5WKqrkw5fX61KqrMlr0eDl3qiQWyt15RrRCnEfjJidoY0MkKrEMwmZ0yqdZKNi1V0hDWqE6xRV0dY9p%2F3LNc%2BctJMtGCtNMl%2F9V29QS1EC74sYFd7HJd7xmkmmmIsQPeg79A7g3F1dtE34g9QXKnA2nudaJyA3UO9sgVSTDOG2Rk6cL7%2FXx9YkQEwhzfDA5J8EmZLNFLCVCJaoudeDLxKJ%2F542I%2FUBIwFxzjCQM%2BQ1%2Bwk5xYLl1co%2BFimRQAyEf%2FsnmqkRQXf36Tfd%2B51OMIFdXOtugwlfW4wDBy5PPhwyAcxNJjkf%2FmRiZdrByfYfK3491vKlGI%2BAIgIbNfq0t82G%2FJsQrjf70myQiwxn1nSnZcN0Xu8YaHq2wtUnkBYKuQLcCzn%2BhQMOUJomED%2FaDAeSG%2BQbn%2Fi6h7yDoyFAlREIcJrDNIfLFWvNCkylMzp4rnVv%2B9cP9Kioi8SHN5kdPnD%2F%2Bm0jWZK23VVyj%2B0lhN8Xgqxn4xc7HYMOoLzteKdjaWFnP6%2F9%2B1nPxyN%2F4ZcxPeFIlmXIuz5lu6na7QcMR1hD5x%2F%2FaktGFUAqrTikz%2BZJxPx07ZNhcNHjbgoo1pYLCeu9Dja7lnTV6SKRID9b%2B8C7kzdg94kKwC8Gg3eeupCWi6UyAX15bJ41%2FFNkzx9egoCFHP9iZMjntqgT7XkRYDM72oAeG7xc8QrKuRCnLuEfAxWVxb6IZSEn2TQMBe8oQhHrFUKDjUb8Ning0SAHW2tWDQnS0%2BcXQrs0TQyImVdc426sVJhmSD1RUKlODrl8FEnb1ssbrK1XrN9eUqbmFHKNEIRgYXCec5dXybjTow%2BFPBFc6RxVgD42%2B2R%2B%2F3ez8bJU3etj80%2BSFs9RQQ4trMhz%2F9TS%2FGWOjWWeRLJsDPRn7IAL%2B3RnCdp5nSn7c83hu2o5R5xkf%2B4Zx1Dn1u71ugacub2L77zDZkw22uCsMSQCDPGg8ZYtbv5ievCg7FbfRNnumyxGfj73ZFLPY5%2FdyZUjAfHtlfUGTPkB8aDPet0zUvUXM%2BVTX7ZpDeqhc5JenWlYm5J9Mmi6ET8koFcVak0O8kGVITjXfpff2zqfOF%2BOOgbcIRCYUYlwWsN0i1LNckHN6VkFiKhMHOmy%2BacpPeu1%2BmLhDCtzQAAAAAA8PkAV6BfOGyf4n4AAAAASUVORK5CYII%3D" alt="Querydsl"> <img src="https://img.shields.io/badge/Spring_Security-161b22?style=for-the-badge&logo=springsecurity&logoColor=6DB33F" alt="Spring Security"> <img src="https://img.shields.io/badge/NestJS-161b22?style=for-the-badge&logo=nestjs&logoColor=E0234E" alt="NestJS"> <img src="https://img.shields.io/badge/FastAPI-161b22?style=for-the-badge&logo=fastapi&logoColor=009688" alt="FastAPI"> <img src="https://img.shields.io/badge/Python-161b22?style=for-the-badge&logo=python&logoColor=FFD43B" alt="Python"></p>
+
+<p><b>Web · App</b><br>
+<img src="https://img.shields.io/badge/TypeScript-161b22?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript"> <img src="https://img.shields.io/badge/React-161b22?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React"> <img src="https://img.shields.io/badge/Next.js-161b22?style=for-the-badge&logo=nextdotjs&logoColor=ffffff" alt="Next.js"> <img src="https://img.shields.io/badge/Tailwind_CSS-161b22?style=for-the-badge&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind CSS"> <img src="https://img.shields.io/badge/Expo-161b22?style=for-the-badge&logo=expo&logoColor=ffffff" alt="Expo"> <img src="https://img.shields.io/badge/Three.js-161b22?style=for-the-badge&logo=threedotjs&logoColor=ffffff" alt="Three.js"></p>
+
+<p><b>Data · Infra</b><br>
+<img src="https://img.shields.io/badge/PostgreSQL-161b22?style=for-the-badge&logo=postgresql&logoColor=699ECA" alt="PostgreSQL"> <img src="https://img.shields.io/badge/MySQL-161b22?style=for-the-badge&logo=mysql&logoColor=699ECA" alt="MySQL"> <img src="https://img.shields.io/badge/Redis-161b22?style=for-the-badge&logo=redis&logoColor=FF4438" alt="Redis"> <img src="https://img.shields.io/badge/Elasticsearch-161b22?style=for-the-badge&logo=elasticsearch&logoColor=00BFB3" alt="Elasticsearch"> <img src="https://img.shields.io/badge/Logstash-161b22?style=for-the-badge&logo=logstash&logoColor=FEC514" alt="Logstash"> <img src="https://img.shields.io/badge/Kibana-161b22?style=for-the-badge&logo=kibana&logoColor=F04E98" alt="Kibana"> <img src="https://img.shields.io/badge/Docker-161b22?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker"> <img src="https://img.shields.io/badge/AWS-161b22?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSIjRkY5OTAwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BPHBhdGggZD0iTTYuNzYgMTAuMDRjMCAuMy4wMy41NC4wOS43MS4wNi4xOC4xNC4zNy4yNi41OC4wNC4wNi4wNi4xMy4wNi4xOCAwIC4wOC0uMDUuMTYtLjE1LjI0bC0uNS4zNGEuMzguMzggMCAwIDEgLS4yMS4wN2MtLjA4IDAtLjE2LS4wNC0uMjQtLjExYTIuNDcgMi40NyAwIDAgMSAtLjI5LS4zOCA2LjE4IDYuMTggMCAwIDEgLS4yNS0uNDdjLS42Mi43My0xLjQxIDEuMS0yLjM1IDEuMS0uNjcgMC0xLjIxLS4xOS0xLjYtLjU3LS4zOS0uMzgtLjU5LS44OS0uNTktMS41MyAwLS42OC4yNC0xLjIzLjczLTEuNjQuNDktLjQxIDEuMTMtLjYyIDEuOTYtLjYyLjI3IDAgLjU1LjAyLjg1LjA2LjMuMDQuNi4xLjkyLjE4di0uNThjMC0uNjEtLjEzLTEuMDMtLjM4LTEuMjgtLjI2LS4yNS0uNjktLjM3LTEuMy0uMzctLjI4IDAtLjU3LjAzLS44Ni4xLS4yOS4wNy0uNTguMTYtLjg2LjI3YTIuMjkgMi4yOSAwIDAgMSAtLjI4LjEuNDkuNDkgMCAwIDEgLS4xMy4wMmMtLjExIDAtLjE3LS4wOC0uMTctLjI1di0uMzljMC0uMTMuMDItLjIyLjA2LS4yOGEuNi42IDAgMCAxIC4yMi0uMTdjLjI4LS4xNC42MS0uMjYgMS0uMzZhNC44NCA0Ljg0IDAgMCAxIDEuMjUtLjE1Yy45NSAwIDEuNjQuMjIgMi4wOS42NS40NC40My42NiAxLjA4LjY2IDEuOTZ2Mi41OXptLTMuMjQgMS4yMWMuMjYgMCAuNTMtLjA1LjgyLS4xNC4yOS0uMS41NC0uMjcuNzYtLjUxLjEzLS4xNS4yMi0uMzIuMjctLjUxLjA1LS4xOS4wOC0uNDIuMDgtLjY5di0uMzRhNi42NiA2LjY2IDAgMCAwIC0uNzMtLjE0IDYuMDIgNi4wMiAwIDAgMCAtLjc1LS4wNWMtLjU0IDAtLjkzLjEtMS4xOS4zMi0uMjYuMjEtLjM5LjUyLS4zOS45MiAwIC4zOC4xLjY2LjI5Ljg1LjE5LjIuNDcuMy44NC4zem02LjQxLjg2Yy0uMTQgMC0uMjQtLjAyLS4zLS4wOC0uMDYtLjA1LS4xMi0uMTYtLjE3LS4zMUw3LjU5IDUuNTVhMS40IDEuNCAwIDAgMSAtLjA3LS4zMmMwLS4xMy4wNi0uMi4xOS0uMmguNzhjLjE1IDAgLjI2LjAzLjMxLjA4LjA3LjA1LjExLjE2LjE2LjMxbDEuMzQgNS4yOCAxLjI1LTUuMjhjLjA0LS4xNi4wOS0uMjYuMTUtLjMxYS41NS41NSAwIDAgMSAuMzItLjA4aC42NGMuMTUgMCAuMjYuMDMuMzIuMDguMDYuMDUuMTIuMTYuMTUuMzFsMS4yNiA1LjM1IDEuMzgtNS4zNWMuMDUtLjE2LjEtLjI2LjE2LS4zMWEuNTIuNTIgMCAwIDEgLjMxLS4wOGguNzRjLjEzIDAgLjIuMDcuMi4yIDAgLjA0LS4wMS4wOC0uMDIuMTNhMS4xNCAxLjE0IDAgMCAxIC0uMDYuMmwtMS45MiA2LjE3Yy0uMDUuMTYtLjEuMjYtLjE3LjMxYS41MS41MSAwIDAgMSAtLjMuMDhoLS42OWMtLjE1IDAtLjI2LS4wMi0uMzItLjA4LS4wNi0uMDYtLjEyLS4xNi0uMTUtLjMybC0xLjI0LTUuMTUtMS4yMyA1LjE0Yy0uMDQuMTYtLjA5LjI2LS4xNS4zMi0uMDcuMDYtLjE4LjA4LS4zMi4wOHptMTAuMjYuMjFjLS40MSAwLS44My0uMDUtMS4yMy0uMTQtLjQtLjEtLjcxLS4yLS45Mi0uMzItLjEzLS4wNy0uMjEtLjE1LS4yNS0uMjJhLjU2LjU2IDAgMCAxIC0uMDUtLjIydi0uNDFjMC0uMTcuMDYtLjI1LjE4LS4yNS4wNSAwIC4xLjAxLjE0LjAyLjA1LjAyLjEyLjA1LjIuMDguMjcuMTIuNTcuMjEuODguMjguMzIuMDYuNjMuMS45NS4xLjUgMCAuODktLjA5IDEuMTctLjI2YS44Ni44NiAwIDAgMCAuNDEtLjc2Ljc4Ljc4IDAgMCAwIC0uMjEtLjU2Yy0uMTQtLjE1LS40Mi0uMjktLjgxLS40MWwtMS4xNi0uMzZjLS41OC0uMTgtMS4wMS0uNDUtMS4yOC0uODFhMS45IDEuOSAwIDAgMSAtLjQtMS4xNmMwLS4zNC4wNy0uNjMuMjItLjg5LjE0LS4yNi4zNC0uNDguNTctLjY1LjI0LS4xOC41MS0uMzIuODMtLjQxLjMyLS4xLjY2LS4xNCAxLjAxLS4xNC4xNyAwIC4zNi4wMS41NC4wMy4xOC4wMi4zNS4wNi41Mi4wOS4xNi4wNC4zMS4wOC40Ni4xMy4xNC4wNS4yNi4xLjM0LjE0YS42OS42OSAwIDAgMSAuMjQuMi40My40MyAwIDAgMSAuMDcuMjZ2LjM4YzAgLjE3LS4wNi4yNi0uMTguMjZhLjgzLjgzIDAgMCAxIC0uMy0uMSAzLjY1IDMuNjUgMCAwIDAgLTEuNTMtLjMxYy0uNDYgMC0uODEuMDctMS4wNi4yMi0uMjUuMTUtLjM4LjM4LS4zOC43MSAwIC4yMi4wOC40Mi4yNC41Ny4xNi4xNS40NS4zLjg4LjQ0bDEuMTMuMzZjLjU3LjE4Ljk5LjQ0IDEuMjQuNzcuMjUuMzMuMzcuNy4zNyAxLjEyIDAgLjM0LS4wNy42Ni0uMjEuOTMtLjE0LjI3LS4zNC41MS0uNTguNy0uMjUuMi0uNTQuMzQtLjg5LjQ1LS4zNi4xMS0uNzMuMTctMS4xNC4xN3pNMjEuNyAxNi4yMWMtMi42MyAxLjk0LTYuNDQgMi45Ny05LjcyIDIuOTctNC42IDAtOC43NC0xLjctMTEuODctNC41My0uMjUtLjIyLS4wMi0uNTMuMjctLjM1IDMuMzggMS45NiA3LjU2IDMuMTUgMTEuODggMy4xNSAyLjkxIDAgNi4xMS0uNjEgOS4wNi0xLjg1LjQ0LS4yLjgxLjI5LjM4LjYxek0yMi43OSAxNC45NmMtLjM0LS40My0yLjIyLS4yMS0zLjA3LS4xLS4yNi4wMy0uMjktLjE5LS4wNi0uMzYgMS41LTEuMDUgMy45Ny0uNzUgNC4yNS0uNC4yOS4zNi0uMDggMi44My0xLjQ5IDQuMDEtLjIxLjE4LS40Mi4wOS0uMzMtLjE1LjMyLS43OSAxLjAzLTIuNTcuNjktMi45OXoiLz48L3N2Zz4%3D" alt="AWS"> <img src="https://img.shields.io/badge/Nginx-161b22?style=for-the-badge&logo=nginx&logoColor=009639" alt="Nginx"> <img src="https://img.shields.io/badge/Jenkins-161b22?style=for-the-badge&logo=jenkins&logoColor=D24939" alt="Jenkins"> <img src="https://img.shields.io/badge/GitHub_Actions-161b22?style=for-the-badge&logo=githubactions&logoColor=2088FF" alt="GitHub Actions"></p>
+
+### Languages
+
+<sub>최근 1년 · 비공개 저장소 포함</sub>
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/languages-dark-narrow.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/languages-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/languages-dark-wide.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/languages-light-wide.svg">
+  <img src="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/languages-dark-wide.svg" width="100%" alt="최근 1년 언어 비율">
+</picture>
