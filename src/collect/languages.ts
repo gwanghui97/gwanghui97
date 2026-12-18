@@ -1,6 +1,6 @@
-import { graphql } from '../github/graphql.ts';
-import type { FetchLike } from '../github/graphql.ts';
-import type { RepoActivity } from '../types.ts';
+import { graphql, graphqlPartial } from '../github/graphql.ts';
+import type { ApiError, FetchLike } from '../github/graphql.ts';
+import type { RepoActivity, RepoScan } from '../types.ts';
 
 const PAGE_SIZE = 50;
 const MAX_PAGES = 40;
@@ -27,34 +27,68 @@ interface RepositoriesPage {
     repositories: {
       pageInfo: { hasNextPage: boolean; endCursor: string | null };
       nodes: (RepositoryNode | null)[];
-    };
-  };
+    } | null;
+  } | null;
+}
+
+/**
+ * Positions in a page's `nodes` that the token was refused. A token limited to some repositories
+ * (a fine-grained one cannot read another owner's private repository) gets FORBIDDEN for those
+ * entries, or for one field of them, and the rest of the page as usual. Any other error, or a
+ * refusal that cannot be pinned to one entry, means the page cannot be trusted.
+ */
+function refusedEntries(errors: ApiError[]): Set<number> {
+  const refused = new Set<number>();
+  for (const error of errors) {
+    const [a, b, c, index] = error.path;
+    if (error.type !== 'FORBIDDEN' || a !== 'viewer' || b !== 'repositories' || c !== 'nodes' || typeof index !== 'number') {
+      throw new Error(`GitHub API error: ${error.type}`);
+    }
+    refused.add(index);
+  }
+  return refused;
 }
 
 /**
  * For every non-fork repository the token can see that was pushed since `sinceIso`: how many commits
  * the token's owner authored on the default branch since then, and the repository's language sizes.
  */
-export async function collectRepoActivity(token: string, o: { sinceIso: string }, fetchImpl?: FetchLike): Promise<RepoActivity[]> {
+export async function collectRepoActivity(token: string, o: { sinceIso: string }, fetchImpl?: FetchLike): Promise<RepoScan> {
   const since = Date.parse(o.sinceIso);
   const pushedSince = (node: RepositoryNode | null | undefined) => !!node?.pushedAt && Date.parse(node.pushedAt) >= since;
 
   const { viewer } = await graphql<{ viewer: { id: string } }>('{ viewer { id } }', {}, token, fetchImpl);
-  const activity: RepoActivity[] = [];
+  const repos: RepoActivity[] = [];
+  let scanned = 0;
+  let unreadable = 0;
   let cursor: string | null = null;
   for (let page = 0; page < MAX_PAGES; page++) {
-    const data: RepositoriesPage = await graphql<RepositoriesPage>(REPOSITORIES, { since: o.sinceIso, id: viewer.id, cursor }, token, fetchImpl);
-    const { nodes, pageInfo } = data.viewer.repositories;
-    for (const node of nodes) {
-      if (!node || !pushedSince(node) || !node.defaultBranchRef) continue;
-      activity.push({
+    // Annotated because `cursor` is fed from this very response, which the type checker cannot untangle by itself.
+    const response: { data: RepositoriesPage; errors: ApiError[] } =
+      await graphqlPartial<RepositoriesPage>(REPOSITORIES, { since: o.sinceIso, id: viewer.id, cursor }, token, fetchImpl);
+    const refused = refusedEntries(response.errors);
+    const list = response.data.viewer?.repositories;
+    if (!list) throw new Error('GitHub API error: NO_DATA');
+    const { nodes, pageInfo } = list;
+
+    scanned += nodes.length;
+    nodes.forEach((node, i) => {
+      if (!node || refused.has(i)) {
+        unreadable++;
+        return;
+      }
+      if (!pushedSince(node) || !node.defaultBranchRef) return;
+      repos.push({
         commits: node.defaultBranchRef.target?.history?.totalCount ?? 0,
         languages: (node.languages?.edges ?? []).map((edge) => ({ name: edge.node.name, color: edge.node.color, bytes: edge.size })),
       });
-    }
+    });
+
     // Newest push first, so once a page ends on a repository that is too old, the rest are too.
-    if (!pageInfo.hasNextPage || !pushedSince(nodes[nodes.length - 1])) break;
+    // A refused entry has no date, so the last entry that has one decides.
+    const lastDated = nodes.findLast((node) => node !== null);
+    if (!pageInfo.hasNextPage || (lastDated !== undefined && !pushedSince(lastDated))) break;
     cursor = pageInfo.endCursor;
   }
-  return activity;
+  return { repos, scanned, unreadable };
 }

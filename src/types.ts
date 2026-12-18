@@ -32,4 +32,10 @@ export interface RepoActivity {
   languages: { name: string; color: string | null; bytes: number }[];
 }
 
+/**
+ * What a scan of the account's repositories found. `unreadable` counts repositories the token was
+ * refused (for example a private repository owned by an organization); they are left out of `repos`.
+ */
+export interface RepoScan { repos: RepoActivity[]; scanned: number; unreadable: number }
+
 export interface LanguageShare { name: string; color: string; percent: number }

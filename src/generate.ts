@@ -5,7 +5,7 @@ import { renderBanner } from './svg/banner.ts';
 import { renderHero } from './svg/hero.ts';
 import { renderLanguages } from './svg/languages.ts';
 import { renderTyping, resolveTypingLines } from './svg/typing.ts';
-import type { ContributionData, Layout, RepoActivity, Theme } from './types.ts';
+import type { ContributionData, Layout, RepoScan, Theme } from './types.ts';
 
 export type LanguagesStatus = 'ok' | 'failed' | 'disabled';
 
@@ -13,7 +13,7 @@ export interface GenerateDeps {
   config: ProfileConfig;
   contributions: () => Promise<ContributionData>;
   /** null when there is no token to read repositories with. */
-  repoActivity: (() => Promise<RepoActivity[]>) | null;
+  repoActivity: (() => Promise<RepoScan>) | null;
   log: (message: string) => void;
 }
 
@@ -60,9 +60,9 @@ async function addLanguages(deps: GenerateDeps, files: Map<string, string>): Pro
     return 'failed';
   }
 
-  let repos: RepoActivity[];
+  let scan: RepoScan;
   try {
-    repos = await deps.repoActivity();
+    scan = await deps.repoActivity();
   } catch (error) {
     log('languages: failed (api error)');
     // The message could quote a private repository, so only known-safe texts are passed on.
@@ -70,7 +70,10 @@ async function addLanguages(deps: GenerateDeps, files: Map<string, string>): Pro
     return 'failed';
   }
 
-  const shares = languageShares(repos, { top: config.languages.top, ignore: config.languages.ignore });
+  // A count only. If it is all of them, the token is missing its read permission.
+  if (scan.unreadable > 0) log(`languages: ${scan.unreadable} of ${scan.scanned} repositories could not be read with this token and were left out`);
+
+  const shares = languageShares(scan.repos, { top: config.languages.top, ignore: config.languages.ignore });
   if (shares.length === 0) {
     log('languages: failed (no data)');
     return 'failed';

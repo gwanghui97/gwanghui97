@@ -33,7 +33,7 @@ async function call(s: Scratch, over: { env?: RunOptions['env']; collect?: Parti
     now: NOW,
     collect: {
       contributions: async (...args) => { asked.push(['contributions', ...args]); return loadFixture(); },
-      repoActivity: async (...args) => { asked.push(['repoActivity', ...args]); return activity; },
+      repoActivity: async (...args) => { asked.push(['repoActivity', ...args]); return { repos: activity, scanned: 1, unreadable: 0 }; },
       ...over.collect,
     },
     out: line => out.push(line),

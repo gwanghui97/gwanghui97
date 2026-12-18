@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import { config } from '../profile.config.ts';
 import { generate } from '../src/generate.ts';
 import type { GenerateDeps } from '../src/generate.ts';
-import type { RepoActivity } from '../src/types.ts';
+import type { RepoActivity, RepoScan } from '../src/types.ts';
 import { assertSafeSvg, loadFixture, testConfig } from './helpers.ts';
 
 const activity: RepoActivity[] = [{ commits: 3, languages: [{ name: 'TypeScript', color: '#3178c6', bytes: 10 }] }];
+const scan: RepoScan = { repos: activity, scanned: 1, unreadable: 0 };
 const deps = (over: Partial<GenerateDeps> = {}): GenerateDeps & { logs: string[] } => {
   const logs: string[] = [];
-  return { config: testConfig, contributions: async () => loadFixture(), repoActivity: async () => activity, log: m => logs.push(m), logs, ...over };
+  return { config: testConfig, contributions: async () => loadFixture(), repoActivity: async () => scan, log: m => logs.push(m), logs, ...over };
 };
 
 test('전부 성공하면 12개', async () => {
@@ -49,16 +50,28 @@ test('언어 수집이 API 오류면 상태 코드까지만 남긴다', async ()
 });
 
 test('데이터가 비면 실패', async () => {
-  const d = deps({ repoActivity: async () => [] });
+  const d = deps({ repoActivity: async () => ({ repos: [], scanned: 0, unreadable: 0 }) });
   assert.equal((await generate(d)).languages, 'failed'); assert.ok(d.logs.includes('languages: failed (no data)'));
 });
 
 test('꺼 두면 부르지 않는다', async () => {
   let called = false;
-  const r = await generate(deps({ config: { ...testConfig, languages: { ...testConfig.languages, enabled: false } }, repoActivity: async () => { called = true; return activity; } }));
+  const r = await generate(deps({ config: { ...testConfig, languages: { ...testConfig.languages, enabled: false } }, repoActivity: async () => { called = true; return scan; } }));
   assert.equal(r.languages, 'disabled'); assert.equal(r.files.size, 8); assert.equal(called, false);
 });
 
 test('기여 수집이 실패하면 아무것도 만들지 않는다', async () => {
   await assert.rejects(generate(deps({ contributions: async () => { throw new Error('GitHub API HTTP 502'); } })), /HTTP 502/);
+});
+
+test('토큰이 읽지 못한 저장소가 있으면 수만 기록하고 나머지로 그린다', async () => {
+  const d = deps({ repoActivity: async () => ({ repos: activity, scanned: 9, unreadable: 2 }) }), r = await generate(d);
+  assert.equal(r.languages, 'ok'); assert.equal(r.files.size, 12);
+  assert.ok(d.logs.includes('languages: 2 of 9 repositories could not be read with this token and were left out'));
+});
+
+test('하나도 읽지 못했으면 그 수와 함께 실패로 남긴다', async () => {
+  const d = deps({ repoActivity: async () => ({ repos: [], scanned: 9, unreadable: 9 }) }), r = await generate(d);
+  assert.equal(r.languages, 'failed'); assert.equal(r.files.size, 8);
+  assert.deepEqual(d.logs, ['languages: 9 of 9 repositories could not be read with this token and were left out', 'languages: failed (no data)']);
 });

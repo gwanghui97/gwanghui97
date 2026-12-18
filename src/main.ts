@@ -8,7 +8,7 @@ import type { ProfileConfig } from '../profile.config.ts';
 import { collectContributions } from './collect/contributions.ts';
 import { collectRepoActivity } from './collect/languages.ts';
 import { generate } from './generate.ts';
-import type { ContributionData, RepoActivity } from './types.ts';
+import type { ContributionData, RepoScan } from './types.ts';
 
 const DAY_MS = 86_400_000;
 
@@ -21,7 +21,7 @@ export interface RunOptions {
   config?: ProfileConfig;
   collect?: {
     contributions: (login: string, token: string) => Promise<ContributionData>;
-    repoActivity: (token: string, o: { sinceIso: string }) => Promise<RepoActivity[]>;
+    repoActivity: (token: string, o: { sinceIso: string }) => Promise<RepoScan>;
   };
   /** Current time, in milliseconds. */
   now?: number;

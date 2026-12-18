@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { collectContributions } from '../src/collect/contributions.ts';
 import { collectRepoActivity } from '../src/collect/languages.ts';
 import { graphql } from '../src/github/graphql.ts';
+import type { FetchLike } from '../src/github/graphql.ts';
 import { fakeFetch } from './helpers.ts';
 
 const cal = (days: [string, number][]) => ({ contributionCalendar: {
@@ -42,16 +43,24 @@ test('collectContributions: 날짜가 비면 실패', async () => {
   await assert.rejects(collectContributions('me', 'tok', f), /contribution data has gaps/);
 });
 
+const node = (pushedAt: string, commits: number | null) => ({ pushedAt,
+  languages: { totalSize: 10, edges: [{ size: 10, node: { name: 'TypeScript', color: '#3178c6' } }] },
+  defaultBranchRef: commits === null ? null : { target: { history: { totalCount: commits } } } });
+const reposPage = (nodes: unknown[], next: string | null = null) =>
+  ({ viewer: { repositories: { pageInfo: { hasNextPage: next !== null, endCursor: next }, nodes } } });
+/** The error GitHub sends for an entry (or one field of it) that the token may not read. */
+const refused = (...at: (string | number)[]) =>
+  ({ type: 'FORBIDDEN', path: ['viewer', 'repositories', 'nodes', ...at], message: 'Resource not accessible by personal access token: acme/private-thing' });
+const viewerId = { body: { data: { viewer: { id: 'U1' } } } };
+
 test('collectRepoActivity: 쪽 넘김, 오래된 저장소에서 멈춤, 빈 저장소 건너뜀', async () => {
-  const node = (pushedAt: string, commits: number | null) => ({ pushedAt,
-    languages: { totalSize: 10, edges: [{ size: 10, node: { name: 'TypeScript', color: '#3178c6' } }] },
-    defaultBranchRef: commits === null ? null : { target: { history: { totalCount: commits } } } });
   const f = fakeFetch(({ query, variables }) => !query.includes('repositories') ? { body: { data: { viewer: { id: 'U1' } } } }
     : variables.cursor === null
       ? { body: { data: { viewer: { repositories: { pageInfo: { hasNextPage: true, endCursor: 'c1' }, nodes: [node('2026-12-01T00:00:00Z', 7), node('2026-11-01T00:00:00Z', null)] } } } } }
       : { body: { data: { viewer: { repositories: { pageInfo: { hasNextPage: true, endCursor: 'c2' }, nodes: [node('2026-10-01T00:00:00Z', 2), node('2024-01-01T00:00:00Z', 5)] } } } } });
   const r = await collectRepoActivity('tok', { sinceIso: '2025-12-18T00:00:00Z' }, f);
-  assert.deepEqual(r, [7, 2].map(commits => ({ commits, languages: [{ name: 'TypeScript', color: '#3178c6', bytes: 10 }] })));
+  assert.deepEqual(r.repos, [7, 2].map(commits => ({ commits, languages: [{ name: 'TypeScript', color: '#3178c6', bytes: 10 }] })));
+  assert.equal(r.scanned, 4); assert.equal(r.unreadable, 0);
   assert.equal(f.calls.length, 3);                                           // viewer + 2쪽, 3쪽째는 요청하지 않는다
   assert.ok(f.calls.every(c => !/nameWithOwner|\bowner\b|\burl\b/.test(c.query)));   // 저장소 이름을 요청하지 않는다
   assert.deepEqual(f.calls[1].variables, { since: '2025-12-18T00:00:00Z', id: 'U1', cursor: null });
@@ -61,4 +70,25 @@ test('graphql: JSON이 아닌 응답의 내용은 오류 문구에 들어가지 
   const raw = (text: string) => async () => new Response(text, { status: 200 });
   for (const body of ['acme/private-thing is down', 'null', '"acme/private-thing"'])
     assert.equal((await failure(graphql('{x}', {}, 'tok', raw(body)))).message, 'GitHub API error: BAD_RESPONSE', body);
+});
+
+test('collectRepoActivity: 토큰이 읽지 못하는 저장소는 건너뛰고 수만 센다', async () => {
+  const historyRefused = { ...node('2026-11-20T00:00:00Z', 0), defaultBranchRef: { target: null } };   // 커밋 기록만 거부된 저장소
+  const f = fakeFetch(({ query, variables }) => !query.includes('repositories') ? viewerId
+    : variables.cursor === null ? { body: { data: reposPage([node('2026-12-01T00:00:00Z', 7), historyRefused, null], 'c1'),
+        errors: [refused(1, 'defaultBranchRef', 'target', 'history'), refused(2)] } }
+    : variables.cursor === 'c1' ? { body: { data: reposPage([null], 'c2'), errors: [refused(0)] } }   // 통째로 못 읽는 쪽
+    : { body: { data: reposPage([node('2026-10-01T00:00:00Z', 2)]) } });
+  const r = await collectRepoActivity('tok', { sinceIso: '2025-12-18T00:00:00Z' }, f);
+  assert.deepEqual(r.repos.map(x => x.commits), [7, 2]);   // 쪽 끝이 비어 있어도 다음 쪽으로 넘어간다
+  assert.equal(r.scanned, 5); assert.equal(r.unreadable, 3);
+});
+
+test('collectRepoActivity: 그 밖의 오류는 일부 데이터가 왔더라도 실패로 본다', async () => {
+  const answer = (errors: unknown[], data: unknown = reposPage([node('2026-12-01T00:00:00Z', 7), null])): FetchLike =>
+    fakeFetch(({ query }) => !query.includes('repositories') ? viewerId : { body: { data, errors } });
+  const message = async (f: FetchLike) => (await failure(collectRepoActivity('tok', { sinceIso: '2025-12-18T00:00:00Z' }, f))).message;
+  assert.equal(await message(answer([{ type: 'RATE_LIMITED', path: ['viewer', 'repositories', 'nodes', 1], message: 'x' }])), 'GitHub API error: RATE_LIMITED');
+  assert.equal(await message(answer([{ type: 'FORBIDDEN', path: ['viewer', 'repositories'], message: 'acme/private-thing' }])), 'GitHub API error: FORBIDDEN');   // 어느 저장소인지 알 수 없는 거부
+  assert.equal(await message(answer([{ type: 'FORBIDDEN', message: 'acme/private-thing' }], null)), 'GitHub API error: FORBIDDEN');                            // 쓸 데이터가 없다
 });
