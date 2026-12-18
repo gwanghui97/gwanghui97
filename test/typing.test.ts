@@ -26,7 +26,8 @@ test('치환', () => assert.deepEqual(
 
 test('그리기', () => {
   const s = renderTyping(['a b', 'R&D'], { theme: 'dark' });
-  assert.match(s, /viewBox="0 0 560 30"/);
+  assert.match(s, /viewBox="0 0 35 30"/);                 // 가장 긴 줄(3글자 × 10.8)에 맞춘 폭
+  assert.match(renderTyping(['Building products with AI agents'], { theme: 'dark' }), /viewBox="0 0 348 30"/);
   assert.equal(s.match(/<text /g)?.length, 5);            // 공백은 그리지 않는다
   assert.match(s, />&amp;</); assert.match(s, /prefers-reduced-motion/); assertSafeSvg(s);
   assert.throws(() => renderTyping(['x'.repeat(52)], { theme: 'dark' }), /too long/);

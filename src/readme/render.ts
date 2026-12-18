@@ -11,12 +11,14 @@ const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
  * README (theme-aware <picture> elements) and the local preview (plain files) share one layout.
  */
 export function renderSections(cfg: ProfileConfig, image: (name: ImageName) => string, readLogo: LogoReader): string {
-  const blocks = [image('banner'), image('typing'), image('hero'), '### Tech Stack'];
+  // Each image sits in its own paragraph: bare, github.com would lay them out as inline neighbours with no space between.
+  const figure = (name: ImageName) => `<p>${image(name)}</p>`;
+  const blocks = [figure('banner'), figure('typing'), figure('hero'), '### Tech Stack'];
   for (const group of cfg.stack) {
     const badges = group.badges.map((b) => `<img src="${badgeUrl(b, readLogo)}" alt="${escapeHtml(b.label)}">`).join(' ');
     blocks.push(`<p><b>${escapeHtml(group.title)}</b><br>\n${badges}</p>`);
   }
-  if (cfg.languages.enabled) blocks.push('### Languages', '<sub>최근 1년 · 비공개 저장소 포함</sub>', image('languages'));
+  if (cfg.languages.enabled) blocks.push('### Languages', '<sub>최근 1년 · 비공개 저장소 포함</sub>', figure('languages'));
   return `${blocks.join('\n\n')}\n`;
 }
 

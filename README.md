@@ -1,24 +1,24 @@
 <!-- Generated from profile.config.ts by `npm run readme`. Edit the config, not this file. -->
 
-<picture>
+<p><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/banner-light.svg">
   <img src="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/banner-dark.svg" width="100%" alt="gwanghuiLee">
-</picture>
+</picture></p>
 
-<picture>
+<p><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/typing-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/typing-light.svg">
   <img src="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/typing-dark.svg" height="30" alt="Full-stack Developer">
-</picture>
+</picture></p>
 
-<picture>
+<p><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/hero-dark-narrow.svg">
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/hero-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/hero-dark-wide.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/hero-light-wide.svg">
   <img src="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/hero-dark-wide.svg" width="100%" alt="최근 1년 기여 그래프와 연속 기여 기록">
-</picture>
+</picture></p>
 
 ### Tech Stack
 
@@ -38,10 +38,10 @@
 
 <sub>최근 1년 · 비공개 저장소 포함</sub>
 
-<picture>
+<p><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/languages-dark-narrow.svg">
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/languages-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/languages-dark-wide.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/languages-light-wide.svg">
   <img src="https://raw.githubusercontent.com/gwanghui97/gwanghui97/output/languages-dark-wide.svg" width="100%" alt="최근 1년 언어 비율">
-</picture>
+</picture></p>

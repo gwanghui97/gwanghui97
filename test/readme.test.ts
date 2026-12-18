@@ -36,6 +36,7 @@ test('README 구성', () => {
   const order = ['AI · Agents', 'Backend', 'Web · App', 'Data · Infra'].map(t => md.indexOf(`<b>${t}</b>`));
   assert.ok(order.every((p, i) => p > 0 && (i === 0 || p > order[i - 1])));
   assert.equal(md.match(/<picture>/g)?.length, 4);
+  assert.equal(md.match(/<p><picture>/g)?.length, 4);      // 문단으로 감싸야 그림 사이에 간격이 생긴다
   assert.ok(md.includes('media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.example/o/hero-dark-narrow.svg"'));
   assert.ok(md.indexOf('banner-dark.svg') < md.indexOf('typing-dark.svg') && md.indexOf('typing-dark.svg') < md.indexOf('hero-dark-wide.svg')
     && md.indexOf('hero-dark-wide.svg') < md.indexOf('### Tech Stack') && md.indexOf('### Tech Stack') < md.indexOf('### Languages'));

@@ -40,7 +40,8 @@ const LAYOUTS: Record<Layout, PanelLayout> = {
     height: 316,
     big: { x: 18, y: 56, size: 46, maxWidth: 384 },
     caption: { x: 18, y: 78 },
-    tiles: { anchor: 'start', at: [[18, 116], [218, 116], [18, 176], [218, 176]], valueSize: 20, nameSize: 12.5, periodSize: 11, nameDy: 18, periodDy: 33 },
+    // Shown at roughly 0.78x on a phone, so the small text is set larger here than in `wide`.
+    tiles: { anchor: 'start', at: [[18, 116], [218, 116], [18, 180], [218, 180]], valueSize: 20, nameSize: 13, periodSize: 12, nameDy: 19, periodDy: 35 },
     heat: { x: 18, y: 228, cell: 5.5, gap: 1.75 },
     legend: { right: 402, y: 298 },
   },

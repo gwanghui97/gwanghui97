@@ -8,11 +8,10 @@ const ERASE_MS = 35;
 const HOLD_MS = 1400;
 const GAP_MS = 300;
 
-const WIDTH = 560;
 const HEIGHT = 30;
 const CHAR_PITCH = 10.8; // 18px monospace is 0.6em wide
 const BASELINE = 21;
-const MAX_CHARS = 51; // 51 * 10.8 fits in WIDTH
+const MAX_CHARS = 51;
 
 export interface TypingChar { line: number; col: number; ch: string; appear: number; vanish: number }
 export interface TypingTimeline { cycle: number; window: number; chars: TypingChar[] }
@@ -67,7 +66,10 @@ export function renderTyping(lines: string[], o: { theme: Theme }): string {
   const tl = typingTimeline(lines);
   const p = palettes[o.theme];
   const title = lines.join(' / ');
-  if (tl.chars.length === 0) return svgDoc({ width: WIDTH, height: HEIGHT, title, body: '' });
+  // Only as wide as the longest line: the README shows this image at a fixed height, and on a phone
+  // any spare width would shrink the text along with it.
+  const width = Math.ceil(Math.max(1, ...lines.map((line) => [...line].length)) * CHAR_PITCH + 2);
+  if (tl.chars.length === 0) return svgDoc({ width, height: HEIGHT, title, body: '' });
 
   const css =
     `.o,.i{opacity:0;animation:v ${tl.cycle}ms step-end infinite}` +
@@ -83,5 +85,5 @@ export function renderTyping(lines: string[], o: { theme: Theme }): string {
     )
     .join('');
   const body = `<g font-family="${FONT_MONO}" font-size="18" font-weight="500" fill="${p.accent}">${glyphs}</g>`;
-  return svgDoc({ width: WIDTH, height: HEIGHT, title, css, body });
+  return svgDoc({ width, height: HEIGHT, title, css, body });
 }
