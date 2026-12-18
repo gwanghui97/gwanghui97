@@ -1,0 +1,3 @@
+# Same bytes on every platform: logo files are embedded in badge addresses, so a CRLF checkout would change the README.
+* text=auto eol=lf
+*.png binary
