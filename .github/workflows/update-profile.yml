@@ -70,5 +70,5 @@ jobs:
       - name: Fail if languages could not be refreshed
         if: steps.gen.outputs.languages == 'failed'
         run: |
-          echo "::error::Languages could not be refreshed (is PROFILE_STATS_TOKEN set, not expired, and allowed to read your repositories?). The previous language image was kept."
+          echo "::error::Languages could not be refreshed. Check the PROFILE_STATS_TOKEN secret: a fine-grained token that has not expired, with All repositories and Contents: Read-only. The previous language image was kept."
           exit 1
