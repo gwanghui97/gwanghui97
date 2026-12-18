@@ -9,7 +9,7 @@ on:
     - cron: '10 15 * * *'            # 00:10 in Korea
   workflow_dispatch:
   push:
-    branches: [main, feat/profile-readme]   # feat/profile-readme is temporary, until launch
+    branches: [main]
 
 permissions:
   contents: write    # push the output branch

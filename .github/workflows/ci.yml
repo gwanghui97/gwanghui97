@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, feat/profile-readme]   # feat/profile-readme is temporary, until launch
+    branches: [main]
   pull_request:
 
 permissions:
