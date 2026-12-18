@@ -70,8 +70,14 @@ async function addLanguages(deps: GenerateDeps, files: Map<string, string>): Pro
     return 'failed';
   }
 
-  // A count only. If it is all of them, the token is missing its read permission.
+  // A count only, never which ones.
   if (scan.unreadable > 0) log(`languages: ${scan.unreadable} of ${scan.scanned} repositories could not be read with this token and were left out`);
+  // A token without read permission still reads public repositories. Shares drawn from those alone
+  // would be a wrong picture published as if it were right, so this counts as a failure.
+  if (scan.unreadable * 2 > scan.scanned) {
+    log('languages: failed (token cannot read most repositories)');
+    return 'failed';
+  }
 
   const shares = languageShares(scan.repos, { top: config.languages.top, ignore: config.languages.ignore });
   if (shares.length === 0) {

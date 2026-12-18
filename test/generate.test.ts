@@ -70,8 +70,12 @@ test('토큰이 읽지 못한 저장소가 있으면 수만 기록하고 나머�
   assert.ok(d.logs.includes('languages: 2 of 9 repositories could not be read with this token and were left out'));
 });
 
-test('하나도 읽지 못했으면 그 수와 함께 실패로 남긴다', async () => {
-  const d = deps({ repoActivity: async () => ({ repos: [], scanned: 9, unreadable: 9 }) }), r = await generate(d);
-  assert.equal(r.languages, 'failed'); assert.equal(r.files.size, 8);
-  assert.deepEqual(d.logs, ['languages: 9 of 9 repositories could not be read with this token and were left out', 'languages: failed (no data)']);
+test('절반 넘게 읽지 못했으면 일부가 읽혔더라도 실패로 남긴다', async () => {
+  // 권한이 빠진 토큰은 공개 저장소만 읽는다. 그것만으로 그린 비율은 틀린 그림이므로 지난 그림을 두는 편이 낫다.
+  for (const [repos, scanned, unreadable] of [[activity, 9, 5], [[], 9, 9]] as const) {
+    const d = deps({ repoActivity: async () => ({ repos: [...repos], scanned, unreadable }) }), r = await generate(d);
+    assert.equal(r.languages, 'failed'); assert.equal(r.files.size, 8);
+    assert.deepEqual(d.logs, [`languages: ${unreadable} of 9 repositories could not be read with this token and were left out`,
+      'languages: failed (token cannot read most repositories)']);
+  }
 });
