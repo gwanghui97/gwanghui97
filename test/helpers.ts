@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import type { FetchLike } from '../src/github/graphql.ts';
 import type { ContributionData, Day } from '../src/types.ts';
 
 const DAY_MS = 86_400_000;
@@ -37,4 +38,21 @@ export function assertSafeSvg(svg: string): void {
 export function series(start: string, counts: number[]): Day[] {
   const first = Date.parse(`${start}T00:00:00Z`);
   return counts.map((count, i) => ({ date: new Date(first + i * DAY_MS).toISOString().slice(0, 10), count }));
+}
+
+/**
+ * Stands in for `fetch` against the GraphQL endpoint: `handler` sees each request's query and
+ * variables and returns the response to send. Every request is recorded in `calls`.
+ */
+export function fakeFetch(
+  handler: (req: { query: string; variables: any }) => { status?: number; body: unknown },
+): FetchLike & { calls: { query: string; variables: any }[] } {
+  const calls: { query: string; variables: any }[] = [];
+  const fetchImpl: FetchLike = async (_url, init) => {
+    const req = JSON.parse(String(init?.body)) as { query: string; variables: any };
+    calls.push(req);
+    const { status = 200, body } = handler(req);
+    return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+  };
+  return Object.assign(fetchImpl, { calls });
 }
