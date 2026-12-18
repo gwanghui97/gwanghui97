@@ -26,11 +26,20 @@ export async function graphql<T>(
   });
   if (!res.ok) throw new Error(`GitHub API HTTP ${res.status}`);
 
-  const payload = (await res.json()) as { data?: T | null; errors?: { type?: unknown }[] };
-  if (payload.errors?.length) {
-    const type = payload.errors[0].type;
+  let payload: unknown;
+  try {
+    payload = await res.json();
+  } catch {
+    // The parser's own message quotes the start of the body.
+    throw new Error('GitHub API error: BAD_RESPONSE');
+  }
+  if (typeof payload !== 'object' || payload === null) throw new Error('GitHub API error: BAD_RESPONSE');
+
+  const { data, errors } = payload as { data?: T | null; errors?: unknown };
+  if (Array.isArray(errors) && errors.length > 0) {
+    const type = (errors[0] as { type?: unknown } | null)?.type;
     throw new Error(`GitHub API error: ${typeof type === 'string' && /^[A-Z_]+$/.test(type) ? type : 'UNKNOWN'}`);
   }
-  if (payload.data == null) throw new Error('GitHub API error: NO_DATA');
-  return payload.data;
+  if (data == null) throw new Error('GitHub API error: NO_DATA');
+  return data;
 }

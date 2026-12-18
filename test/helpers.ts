@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import type { ProfileConfig } from '../profile.config.ts';
 import type { FetchLike } from '../src/github/graphql.ts';
 import type { ContributionData, Day } from '../src/types.ts';
 
@@ -56,3 +57,21 @@ export function fakeFetch(
   };
   return Object.assign(fetchImpl, { calls });
 }
+
+/**
+ * A small, fixed profile for tests. Tests of behaviour use this instead of the real profile.config.ts,
+ * so editing the real one (new badges, new typing lines) never breaks them.
+ */
+export const testConfig: ProfileConfig = {
+  login: 'octocat',
+  displayName: 'Octo Cat',
+  typingLines: ['ab', '{longestStreak}-day streak'],
+  levels: [1, 3, 16, 61],
+  snake: { length: 5, cycleSeconds: 20, regrowSeconds: 3.5 },
+  languages: { enabled: true, top: 5, ignore: [], windowDays: 365 },
+  outputBranch: 'output',
+  stack: [
+    { title: 'One', badges: [{ label: 'Alpha', logo: 'alpha', color: 'ffffff' }, { label: 'AWS', logo: 'file:aws.svg', color: 'FF9900' }] },
+    { title: 'Two & more', badges: [{ label: 'Beta', logo: 'beta' }] },
+  ],
+};

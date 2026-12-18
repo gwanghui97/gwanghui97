@@ -4,12 +4,12 @@ import { config } from '../profile.config.ts';
 import { generate } from '../src/generate.ts';
 import type { GenerateDeps } from '../src/generate.ts';
 import type { RepoActivity } from '../src/types.ts';
-import { assertSafeSvg, loadFixture } from './helpers.ts';
+import { assertSafeSvg, loadFixture, testConfig } from './helpers.ts';
 
 const activity: RepoActivity[] = [{ commits: 3, languages: [{ name: 'TypeScript', color: '#3178c6', bytes: 10 }] }];
 const deps = (over: Partial<GenerateDeps> = {}): GenerateDeps & { logs: string[] } => {
   const logs: string[] = [];
-  return { config, contributions: async () => loadFixture(), repoActivity: async () => activity, log: m => logs.push(m), logs, ...over };
+  return { config: testConfig, contributions: async () => loadFixture(), repoActivity: async () => activity, log: m => logs.push(m), logs, ...over };
 };
 
 test('전부 성공하면 12개', async () => {
@@ -19,9 +19,16 @@ test('전부 성공하면 12개', async () => {
   for (const svg of r.files.values()) assertSafeSvg(svg);
 });
 
-test('타이핑 셋째 줄에 최장 연속이 들어간다', async () => {
+test('타이핑 줄의 {longestStreak}에 최장 연속이 들어간다', async () => {
   const tl = (await generate(deps())).files.get('typing-dark.svg')!;
-  assert.equal(tl.match(/<text /g)?.length, 'Full-stackDeveloper'.length + 'BuildingproductswithAIagents'.length + '520-daycontributionstreak'.length);
+  assert.match(tl, /<title>ab \/ 520-day streak<\/title>/);
+  assert.equal(tl.match(/<text /g)?.length, 'ab'.length + '520-daystreak'.length);
+});
+
+test('실제 설정(profile.config.ts)으로도 전부 그려진다', async () => {
+  const r = await generate(deps({ config }));
+  assert.equal(r.files.size, config.languages.enabled ? 12 : 8);
+  for (const svg of r.files.values()) assertSafeSvg(svg);
 });
 
 test('토큰이 없으면 언어만 실패', async () => {
@@ -48,7 +55,7 @@ test('데이터가 비면 실패', async () => {
 
 test('꺼 두면 부르지 않는다', async () => {
   let called = false;
-  const r = await generate(deps({ config: { ...config, languages: { ...config.languages, enabled: false } }, repoActivity: async () => { called = true; return activity; } }));
+  const r = await generate(deps({ config: { ...testConfig, languages: { ...testConfig.languages, enabled: false } }, repoActivity: async () => { called = true; return activity; } }));
   assert.equal(r.languages, 'disabled'); assert.equal(r.files.size, 8); assert.equal(called, false);
 });
 

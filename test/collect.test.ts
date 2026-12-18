@@ -56,3 +56,9 @@ test('collectRepoActivity: 쪽 넘김, 오래된 저장소에서 멈춤, 빈 저
   assert.ok(f.calls.every(c => !/nameWithOwner|\bowner\b|\burl\b/.test(c.query)));   // 저장소 이름을 요청하지 않는다
   assert.deepEqual(f.calls[1].variables, { since: '2025-12-18T00:00:00Z', id: 'U1', cursor: null });
 });
+
+test('graphql: JSON이 아닌 응답의 내용은 오류 문구에 들어가지 않는다', async () => {
+  const raw = (text: string) => async () => new Response(text, { status: 200 });
+  for (const body of ['acme/private-thing is down', 'null', '"acme/private-thing"'])
+    assert.equal((await failure(graphql('{x}', {}, 'tok', raw(body)))).message, 'GitHub API error: BAD_RESPONSE', body);
+});

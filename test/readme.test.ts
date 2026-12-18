@@ -6,6 +6,7 @@ import { extractUrls } from '../scripts/check-links.ts';
 import { badgeUrl } from '../src/readme/badges.ts';
 import type { LogoReader } from '../src/readme/badges.ts';
 import { renderReadme } from '../src/readme/render.ts';
+import { testConfig } from './helpers.ts';
 
 const svg = Buffer.from('<svg viewBox="0 0 1 1"><path d="M0 0"/></svg>'), png = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
 const read: LogoReader = f => (f.endsWith('.png') ? png : svg);
@@ -31,10 +32,10 @@ test('GitHub 이미지 프록시가 받지 못할 만큼 긴 주소는 만들지
 });
 
 test('README 구성', () => {
-  const md = renderReadme(config, { rawBase: 'https://raw.example/o', readLogo: real });
-  assert.equal(md.match(/https:\/\/img\.shields\.io\/badge\//g)?.length, 33);
-  const order = ['AI · Agents', 'Backend', 'Web · App', 'Data · Infra'].map(t => md.indexOf(`<b>${t}</b>`));
-  assert.ok(order.every((p, i) => p > 0 && (i === 0 || p > order[i - 1])));
+  const md = renderReadme(testConfig, { rawBase: 'https://raw.example/o', readLogo: read });
+  assert.equal(md.match(/https:\/\/img\.shields\.io\/badge\//g)?.length, 3);
+  const order = ['<b>One</b>', 'badge/Alpha-', 'badge/AWS-', '<b>Two &amp; more</b>', 'badge/Beta-'].map(t => md.indexOf(t));   // 설정에 적힌 순서 그대로
+  assert.ok(order.every((p, i) => p > 0 && (i === 0 || p > order[i - 1])), String(order));
   assert.equal(md.match(/<picture>/g)?.length, 4);
   assert.equal(md.match(/<p><picture>/g)?.length, 4);      // 문단으로 감싸야 그림 사이에 간격이 생긴다
   assert.ok(md.includes('media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.example/o/hero-dark-narrow.svg"'));
@@ -44,7 +45,7 @@ test('README 구성', () => {
 });
 
 test('언어를 끄면 그 구역이 없다', () => {
-  const md = renderReadme({ ...config, languages: { ...config.languages, enabled: false } }, { rawBase: 'https://raw.example/o', readLogo: real });
+  const md = renderReadme({ ...testConfig, languages: { ...testConfig.languages, enabled: false } }, { rawBase: 'https://raw.example/o', readLogo: read });
   assert.equal(md.match(/<picture>/g)?.length, 3); assert.ok(!md.includes('Languages'));
 });
 

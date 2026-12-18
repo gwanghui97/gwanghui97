@@ -32,3 +32,13 @@ test('그리기', () => {
   assert.match(s, />&amp;</); assert.match(s, /prefers-reduced-motion/); assertSafeSvg(s);
   assert.throws(() => renderTyping(['x'.repeat(52)], { theme: 'dark' }), /too long/);
 });
+
+test('한글처럼 넓은 글자는 두 칸을 차지한다', () => {
+  const tl = typingTimeline(['한글a']);
+  assert.deepEqual(tl.chars.map(c => [c.ch, c.col, c.appear]), [['한', 0, 0], ['글', 2, 70], ['a', 4, 140]]);   // 자리는 칸, 시간은 글자 단위
+  const s = renderTyping(['한글a'], { theme: 'dark' });
+  assert.match(s, /viewBox="0 0 56 30"/);                 // 5칸 × 10.8 + 2
+  assert.match(s, /x="21.6"[^>]*>글</); assert.match(s, /x="43.2"[^>]*>a</);
+  assert.doesNotThrow(() => renderTyping(['가'.repeat(25)], { theme: 'dark' }));         // 50칸
+  assert.throws(() => renderTyping(['가'.repeat(26)], { theme: 'dark' }), /too long/);   // 52칸
+});

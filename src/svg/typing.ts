@@ -11,8 +11,16 @@ const GAP_MS = 300;
 const HEIGHT = 30;
 const CHAR_PITCH = 10.8; // 18px monospace is 0.6em wide
 const BASELINE = 21;
-const MAX_CHARS = 51;
+const MAX_CELLS = 51;
 
+/**
+ * Cells a character takes. Monospace fonts have no Hangul, CJK or emoji, so those are drawn by a
+ * fallback font about twice as wide; giving them one cell would stack them on their neighbours.
+ */
+const cellsOf = (ch: string): number => ((ch.codePointAt(0) ?? 0) >= 0x1100 ? 2 : 1);
+const lineCells = (line: string): number => [...line].reduce((sum, ch) => sum + cellsOf(ch), 0);
+
+/** `col` is the cell the character starts at. */
 export interface TypingChar { line: number; col: number; ch: string; appear: number; vanish: number }
 export interface TypingTimeline { cycle: number; window: number; chars: TypingChar[] }
 
@@ -31,8 +39,10 @@ export function typingTimeline(lines: string[]): TypingTimeline {
     const glyphs = [...text];
     const n = glyphs.length;
     const holdEnd = start + TYPE_MS * n + HOLD_MS;
-    glyphs.forEach((ch, col) => {
-      if (ch !== ' ') chars.push({ line, col, ch, appear: start + TYPE_MS * col, vanish: holdEnd + ERASE_MS * (n - 1 - col) });
+    let col = 0;
+    glyphs.forEach((ch, i) => {
+      if (ch !== ' ') chars.push({ line, col, ch, appear: start + TYPE_MS * i, vanish: holdEnd + ERASE_MS * (n - 1 - i) });
+      col += cellsOf(ch);
     });
     const end = holdEnd + ERASE_MS * n + GAP_MS;
     window = Math.max(window, end - start);
@@ -62,13 +72,13 @@ export function resolveTypingLines(lines: string[], stats: ContributionStats): s
  * inner one ends at `vanish`. The character shows only while both are visible.
  */
 export function renderTyping(lines: string[], o: { theme: Theme }): string {
-  if (lines.some((line) => [...line].length > MAX_CHARS)) throw new Error('typing line too long');
+  if (lines.some((line) => lineCells(line) > MAX_CELLS)) throw new Error('typing line too long');
   const tl = typingTimeline(lines);
   const p = palettes[o.theme];
   const title = lines.join(' / ');
   // Only as wide as the longest line: the README shows this image at a fixed height, and on a phone
   // any spare width would shrink the text along with it.
-  const width = Math.ceil(Math.max(1, ...lines.map((line) => [...line].length)) * CHAR_PITCH + 2);
+  const width = Math.ceil(Math.max(1, ...lines.map(lineCells)) * CHAR_PITCH + 2);
   if (tl.chars.length === 0) return svgDoc({ width, height: HEIGHT, title, body: '' });
 
   const css =
